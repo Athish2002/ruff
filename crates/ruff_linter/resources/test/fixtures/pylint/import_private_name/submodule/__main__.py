@@ -57,3 +57,24 @@ from os import _exit as process_exit
 from another_module import _exit as another_exit
 from os import _private_member
 from os import _exit as os_exit, _other_private_member
+
+# Submodule imports (errors).
+import _pytest.outcomes
+import bbb.ccc._ddd
+import shadowed._private
+import shadowed.public
+import _shadowed.first
+import _shadowed.second
+
+# Submodule imports (non-errors).
+import public_pkg.sub
+import public_pkg.__dunder__
+import import_private_name._top_level_secret
+
+# Submodule imports (non-errors, used exclusively for type annotations).
+import _typing_sub.mod
+import _typing_chain.a
+import _typing_chain.b
+
+sub_var: _typing_sub.mod.Type
+chain_var: _typing_chain.a.Type

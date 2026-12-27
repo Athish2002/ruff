@@ -115,3 +115,59 @@ PLC2701 Private name import `_other_private_member` from external module `os`
 58 | from os import _private_member
 59 | from os import _exit as os_exit, _other_private_member
    |                                  ^^^^^^^^^^^^^^^^^^^^^
+60 |
+61 | # Submodule imports (errors).
+   |
+
+PLC2701 Private name import `_pytest`
+  --> __main__.py:62:8
+   |
+61 | # Submodule imports (errors).
+62 | import _pytest.outcomes
+   |        ^^^^^^^^^^^^^^^^
+63 | import bbb.ccc._ddd
+64 | import shadowed._private
+   |
+
+PLC2701 Private name import `_ddd` from external module `bbb.ccc`
+  --> __main__.py:63:8
+   |
+61 | # Submodule imports (errors).
+62 | import _pytest.outcomes
+63 | import bbb.ccc._ddd
+   |        ^^^^^^^^^^^^
+64 | import shadowed._private
+65 | import shadowed.public
+   |
+
+PLC2701 Private name import `_private` from external module `shadowed`
+  --> __main__.py:64:8
+   |
+62 | import _pytest.outcomes
+63 | import bbb.ccc._ddd
+64 | import shadowed._private
+   |        ^^^^^^^^^^^^^^^^^
+65 | import shadowed.public
+66 | import _shadowed.first
+   |
+
+PLC2701 Private name import `_shadowed`
+  --> __main__.py:66:8
+   |
+64 | import shadowed._private
+65 | import shadowed.public
+66 | import _shadowed.first
+   |        ^^^^^^^^^^^^^^^
+67 | import _shadowed.second
+   |
+
+PLC2701 Private name import `_shadowed`
+  --> __main__.py:67:8
+   |
+65 | import shadowed.public
+66 | import _shadowed.first
+67 | import _shadowed.second
+   |        ^^^^^^^^^^^^^^^^
+68 |
+69 | # Submodule imports (non-errors).
+   |
