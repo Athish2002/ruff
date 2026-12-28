@@ -542,8 +542,6 @@ pub(crate) fn expression(expr: &Expr, checker: &Checker) {
             call_with_qualified_name(checker, call);
 
             if checker.any_rule_enabled(&[
-                // pylint
-                Rule::BadStringFormatCharacter,
                 // pyflakes
                 Rule::StrFormatInvalidSyntax,
                 Rule::StrFormatUnusedKeywordArguments,
@@ -637,14 +635,6 @@ pub(crate) fn expression(expr: &Expr, checker: &Checker) {
                                         pyupgrade::rules::str_format(checker, call, &summary);
                                     }
                                 }
-                            }
-
-                            if checker.is_rule_enabled(Rule::BadStringFormatCharacter) {
-                                pylint::rules::bad_string_format_character::call(
-                                    checker,
-                                    string_value.to_str(),
-                                    location,
-                                );
                             }
                         }
                     }

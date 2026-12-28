@@ -68,42 +68,19 @@ error[PLE1300]: Unsupported format character 'z'
   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 ```
 
-A `str.format` format specifier is checked as well.
+This rule does not report unsupported specifiers in `str.format` calls, since custom
+`__format__` implementations can accept arbitrary format specifiers.
 
 ```py
-# snapshot: bad-string-format-character
+from datetime import date
+
 "{:s} {:y}".format("hello", "world")
-```
-
-```snapshot
-error[PLE1300]: Unsupported format character 'y'
-  --> src/mdtest_snippet.py:10:1
-   |
-10 | "{:s} {:y}".format("hello", "world")
-   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-```
-
-A nested format specifier is checked, but placeholder values and specifiers that depend on
-unresolved nested placeholders are not validated here.
-
-```py
-"{:*^30s}".format("centered")  # OK
-"{:{s}}".format("hello", s="s")  # OK (nested placeholder value not checked)
-# snapshot: bad-string-format-character
+"{:*^30s}".format("centered")
+"{:{s}}".format("hello", s="s")
 "{:{s:y}}".format("hello", s="s")
-"{0:.{prec}g}".format(1.23, prec=15)  # OK (cannot validate after nested placeholder)
-"{0:.{foo}{bar}{foobar}y}".format(...)  # OK (cannot validate after nested placeholders)
-"{0:.{foo}x{bar}y{foobar}g}".format(
-    ...
-)  # OK (all nested placeholders are consumed without considering in between chars)
-```
-
-```snapshot
-error[PLE1300]: Unsupported format character 'y'
-  --> src/mdtest_snippet.py:14:1
-   |
-14 | "{:{s:y}}".format("hello", s="s")
-   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+"{:zf}".format(-0.0)
+"{:[%Y %m %d]}".format(date(2007, 12, 5))
+"{:ascii}".format(object())
 ```
 
 This rule does not report unsupported specifiers in f-strings.
@@ -130,9 +107,9 @@ print(("%" "z") % 1)
 
 ```snapshot
 error[PLE1300]: Unsupported format character 'z'
-  --> src/mdtest_snippet.py:27:7
+  --> src/mdtest_snippet.py:25:7
    |
-27 | print(("%" "z") % 1)
+25 | print(("%" "z") % 1)
    |       ^^^^^^^^^^^^^
 ```
 
@@ -148,8 +125,8 @@ b"%b" % b"25"
 
 ```snapshot
 error[PLE1300]: Unsupported format character 'b'
-  --> src/mdtest_snippet.py:30:1
+  --> src/mdtest_snippet.py:28:1
    |
-30 | "%b" % b"25"
+28 | "%b" % b"25"
    | ^^^^^^^^^^^^
 ```
